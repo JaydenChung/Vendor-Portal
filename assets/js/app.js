@@ -25,11 +25,35 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/vendor_portal"
 import topbar from "../vendor/topbar"
 
+// Custom hooks for form inputs
+const Hooks = {
+  EmailInput: {
+    mounted() {
+      this.el.addEventListener("input", (e) => {
+        // Update the phx-value-value attribute on input
+        this.el.setAttribute("phx-value-value", e.target.value)
+      })
+      this.el.addEventListener("blur", (e) => {
+        const index = this.el.dataset.index
+        this.pushEvent("update_email", { index: index, value: e.target.value })
+      })
+    }
+  },
+  TextInput: {
+    mounted() {
+      this.el.addEventListener("blur", (e) => {
+        const field = this.el.dataset.field
+        this.pushEvent("update_field", { field: field, value: e.target.value })
+      })
+    }
+  }
+}
+
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks},
+  hooks: {...colocatedHooks, ...Hooks},
 })
 
 // Show progress bar on live navigation and form submits

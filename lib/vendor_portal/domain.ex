@@ -20,3 +20,4 @@ defmodule VendorPortal.Domain do
     # resource VendorPortal.Resources.Contract
   end
 end
+

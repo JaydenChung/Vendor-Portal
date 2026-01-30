@@ -17,7 +17,11 @@ defmodule VendorPortalWeb.Router do
   scope "/", VendorPortalWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", HomeLive, :index
+    live "/vendor", VendorDashboardLive, :index
+    live "/onboarding", OnboardingLive, :index
+    live "/onboarding/verification", VerificationLive, :index
+    live "/onboarding/eligibility", EligibilityLive, :index
   end
 
   # Other scopes may use custom stacks.
